@@ -1,0 +1,5 @@
+# Written by build_snapshot.py before publishing; never committed.
+src/open_helplines/snapshot.json
+build/
+dist/
+*.egg-info/

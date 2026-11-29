@@ -20,6 +20,8 @@ jobs:
         run: python3 scripts/validate.py
       - name: Test validator
         run: python3 -m unittest discover tests -v
+      - name: Test Python package
+        run: python3 -m unittest discover -s packages/python/tests -v
       - name: Build
         run: python3 scripts/build.py
       - name: Re-fetch sources for changed countries (advisory)
