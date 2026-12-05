@@ -1,0 +1,164 @@
+{
+  "country": "IT",
+  "name": "Italy",
+  "emergency": [
+    {
+      "number": "112",
+      "sources": [
+        {
+          "url": "https://sdg.interno.gov.it/it/f5-numero-emergenza-unico-europeo-112",
+          "type": "government",
+          "accessed": "2026-12-05",
+          "quote": "Se stai viaggiando in Europa il numero di emergenza è sempre l’112. ... Puoi chiamare il numero di emergenza Unico Europeo, 112, gratuitamente da rete fissa o mobile anche quando il telefono non ha sim, è bloccato o non si ha credito telefonico."
+        }
+      ]
+    }
+  ],
+  "helplines": [
+    {
+      "id": "it-telefono-amico",
+      "name": "Telefono Amico Italia",
+      "categories": ["suicide", "crisis", "mental-health"],
+      "audiences": ["everyone"],
+      "contacts": [
+        { "type": "phone", "value": "0223272327", "display": "02 2327 2327" }
+      ],
+      "availability": "24/7",
+      "hours_note": "The suicide-prevention page and the homepage say every day, 24 hours. A metadata description on the contact page still says every day from 9:00 to 24:00.",
+      "cost": "standard-rates",
+      "website": "https://www.telefonoamico.it/",
+      "sources": [
+        {
+          "url": "https://www.telefonoamico.it/telefono-amico-italia-e-la-prevenzione-al-suicidio/",
+          "type": "operator",
+          "accessed": "2026-12-05",
+          "quote": "si può provare con i volontari di Telefono Amico Italia, tutti i giorni 24 ore su 24 al numero di telefono 02 2327 2327."
+        },
+        {
+          "url": "https://www.telefonoamico.it/cosa-facciamo/come-contattarci/",
+          "type": "operator",
+          "accessed": "2026-12-05",
+          "quote": "Il servizio di Telefono Amico Italia è gratuito, il costo della chiamata dipende dal singolo operatore telefonico (una chiamata allo 02 2327 2327 equivale ad una chiamata ad un telefono fisso nazionale)."
+        }
+      ],
+      "status": "provisional",
+      "last_verified": "2026-12-05",
+      "notes": "Both sources are on telefonoamico.it, so this stays provisional. The contact page also lists WhatsApp at 324 011 72 52, every day from 18:00 to 21:00. The organisation describes the listening service as gratuito, while a call to 02 2327 2327 is charged as a national landline call."
+    },
+    {
+      "id": "it-1522",
+      "name": "1522 Numero antiviolenza e stalking",
+      "operator": "Dipartimento per le pari opportunità",
+      "categories": ["domestic-violence"],
+      "audiences": ["everyone"],
+      "contacts": [
+        { "type": "phone", "value": "1522", "display": "1522" }
+      ],
+      "availability": "24/7",
+      "cost": "free",
+      "languages": ["it", "en", "fr", "es", "ar", "de"],
+      "website": "https://www.1522.eu/",
+      "sources": [
+        {
+          "url": "https://www.1522.eu/1522/il-servizio.html",
+          "type": "operator",
+          "accessed": "2026-12-05",
+          "quote": "Il numero di pubblica utilità 1522 è attivo 24 ore su 24, tutti i giorni dell’anno ed è accessibile dall’intero territorio nazionale gratuitamente, sia da rete fissa che mobile. ... L’accoglienza è disponibile in italiano, inglese, francese, spagnolo, arabo, tedesco, e su appuntamento: albanese, persiano, algerino, siriano, siro-libanese, marocchino, egiziano, berbero, cinese."
+        },
+        {
+          "url": "https://www.pariopportunita.gov.it/it/numeri-utili/1522-numero-antiviolenza-e-antistalking/",
+          "type": "government",
+          "accessed": "2026-12-05",
+          "quote": "Il numero è gratuito, attivo 24 ore su 24 e accoglie con operatrici specializzate le richieste di aiuto e sostegno delle vittime di violenza e stalking. Per avere aiuto o anche solo un consiglio chiama il 1522 oppure chatta direttamente con una operatrice sul sito www.1522.eu o via app."
+        }
+      ],
+      "status": "verified",
+      "last_verified": "2026-12-05",
+      "notes": "The operator page lists Albanian, Persian, Algerian, Syrian, Syrian-Lebanese, Moroccan, Egyptian, Berber and Chinese only by appointment."
+    },
+    {
+      "id": "it-114-emergenza-infanzia",
+      "name": "114 Emergenza Infanzia",
+      "operator": "SOS Il Telefono Azzurro Onlus",
+      "categories": ["child-abuse", "youth", "crisis"],
+      "audiences": ["children", "youth", "everyone"],
+      "contacts": [
+        { "type": "phone", "value": "114", "display": "114" }
+      ],
+      "availability": "24/7",
+      "cost": "free",
+      "website": "https://114.it/",
+      "sources": [
+        {
+          "url": "https://114.it/chi-siamo/",
+          "type": "operator",
+          "accessed": "2026-12-05",
+          "quote": "Il 114 Emergenza Infanzia è attivo in tutta Italia, 365 giorni all’anno, 24 ore su 24. Il numero è gratuito sia da telefonia fissa sia da mobile."
+        },
+        {
+          "url": "https://www.famiglia.governo.it/it/politiche-e-attivita/infanzia-e-adolescenza/114-emergenza-infanzia/",
+          "type": "government",
+          "accessed": "2026-12-05",
+          "quote": "Il numero 114 - Emergenza infanzia è un servizio di emergenza rivolto a tutti coloro vogliano segnalare una situazione di pericolo e di emergenza in cui sono coinvolti bambini e adolescenti. ... Il numero, multilingue, è accessibile gratuitamente sia da telefonia fissa che da mobile su tutto il territorio italiano, 365 giorni all’anno, 24 ore su 24, al quale chiunque può rivolgersi per segnalare situazioni di disagio o pericolo riguardanti l’infanzia e l’adolescenza."
+        }
+      ],
+      "status": "verified",
+      "last_verified": "2026-12-05",
+      "notes": "The government page says the line is multilingue but does not name the languages."
+    },
+    {
+      "id": "it-telefono-azzurro",
+      "name": "Linea di Ascolto 1.96.96",
+      "operator": "Fondazione S.O.S Il Telefono Azzurro ETS",
+      "categories": ["youth", "crisis", "mental-health", "child-abuse"],
+      "audiences": ["children", "youth", "everyone"],
+      "contacts": [
+        { "type": "phone", "value": "19696", "display": "1.96.96" }
+      ],
+      "availability": "24/7",
+      "cost": "free",
+      "website": "https://azzurro.it/",
+      "sources": [
+        {
+          "url": "https://azzurro.it/",
+          "type": "operator",
+          "accessed": "2026-12-05",
+          "quote": "La Linea di Ascolto 1.96.96, per bambini, adolescenti e adulti, è un servizio gratuito e accoglie le richieste di aiuto provenienti dal territorio nazionale h24, 7 giorni su 7."
+        }
+      ],
+      "status": "provisional",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "id": "it-1577-antitratta",
+      "name": "1577 Numero nazionale antitratta",
+      "operator": "Regione del Veneto",
+      "categories": ["human-trafficking"],
+      "audiences": ["everyone"],
+      "contacts": [
+        { "type": "phone", "value": "1577", "display": "1577" }
+      ],
+      "availability": "24/7",
+      "cost": "free",
+      "website": "https://www.pariopportunita.gov.it/it/numeri-utili/1577-numero-nazionale-antitratta/",
+      "sources": [
+        {
+          "url": "https://www.pariopportunita.gov.it/it/numeri-utili/1577-numero-nazionale-antitratta/",
+          "type": "government",
+          "accessed": "2026-12-05",
+          "quote": "puoi chiedere aiuto chiamando il 1577. Il 1577 è il numero nazionale gratuito di pubblica utilità istituito presso il Dipartimento per le pari opportunità della Presidenza del Consiglio dei ministri, per offrire orientamento e supporto alle persone vittime di tratta e di grave sfruttamento. Il servizio è gratuito e attivo 24 ore su 24, tutti i giorni, ed è gestito da personale specializzato e multilingue (inglese, albanese, russo, spagnolo, romeno, moldavo, ucraino, polacco, portoghese, arabo, cinese e nigeriano)."
+        },
+        {
+          "url": "https://www.osservatoriointerventitratta.it/",
+          "type": "government",
+          "accessed": "2026-12-05",
+          "quote": "chiama il Numero Nazionale Antitratta 1577, attivo 24/7. ... Anonimo, gratuito e attivo 24 ore su 24, è rivolto sia alle potenziali vittime sia a cittadini, istituzioni e operatori. Attualmente gestito dalla Regione Veneto"
+        }
+      ],
+      "status": "verified",
+      "last_verified": "2026-12-05",
+      "notes": "The department page lists staff languages as English, Albanian, Russian, Spanish, Romanian, Moldovan, Ukrainian, Polish, Portuguese, Arabic, Chinese and Nigerian. Italian is not named in that list, so languages is omitted."
+    }
+  ],
+  "notes": "The Istituto Superiore di Sanità website refused the fetch, so national substance-use lines and poison-centre numbers were not added."
+}
