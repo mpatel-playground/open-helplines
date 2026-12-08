@@ -11,8 +11,10 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "schema" / "country.schema.json"
 DATA_DIR = ROOT / "data" / "countries"
+API_META_PROPS = {"schema_version", "built_at", "license", "source", "disclaimer"}
 
 sys.path.insert(0, str(ROOT / "scripts"))
+import build  # noqa: E402
 import validate  # noqa: E402
 
 try:
@@ -62,6 +64,10 @@ def _validate_stdlib(value, schema, root, path="$"):
     if "enum" in schema and value not in schema["enum"]:
         errors.append(f"{path}: {value!r} not in {schema['enum']}")
 
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if "minimum" in schema and value < schema["minimum"]:
+            errors.append(f"{path}: {value} < minimum {schema['minimum']}")
+
     if isinstance(value, str):
         if "minLength" in schema and len(value) < schema["minLength"]:
             errors.append(f"{path}: length {len(value)} < minLength {schema['minLength']}")
@@ -72,6 +78,11 @@ def _validate_stdlib(value, schema, root, path="$"):
                 dt.date.fromisoformat(value)
             except ValueError:
                 errors.append(f"{path}: invalid ISO date {value!r}")
+        elif schema.get("format") == "date-time":
+            try:
+                dt.datetime.fromisoformat(value)
+            except ValueError:
+                errors.append(f"{path}: invalid ISO date-time {value!r}")
         elif schema.get("format") == "uri":
             parsed = urlparse(value)
             if not parsed.scheme or not parsed.netloc:
@@ -123,7 +134,8 @@ class SchemaTests(unittest.TestCase):
     def test_schema_parity_with_validator_constants(self):
         schema = _load_schema()
         top_props = set(schema["properties"])
-        self.assertEqual(top_props, validate.COUNTRY_ALLOWED)
+        self.assertTrue(API_META_PROPS.issubset(top_props))
+        self.assertEqual(top_props - API_META_PROPS, validate.COUNTRY_ALLOWED)
 
         helpline = schema["$defs"]["helpline"]
         self.assertEqual(set(helpline["required"]), validate.HELPLINE_REQUIRED)
@@ -172,6 +184,25 @@ class SchemaTests(unittest.TestCase):
             validator = jsonschema.Draft202012Validator(schema)
             for doc in (bad_extra, bad_contact, bad_verified):
                 self.assertTrue(list(validator.iter_errors(doc)))
+
+    def test_built_api_output_validates_against_schema(self):
+        self.assertEqual(build.main(), 0)
+        dist_schema = ROOT / "dist" / "schema" / "country.schema.json"
+        self.assertTrue(dist_schema.is_file(), "Expected build.py to copy schema into dist/schema/")
+        schema = _load_schema()
+        self.assertEqual(json.loads(dist_schema.read_text(encoding="utf-8")), schema)
+
+        api_files = sorted((ROOT / "dist" / "v1" / "countries").glob("*.json"))
+        self.assertTrue(api_files, "Expected built API country files in dist/v1/countries/")
+        validator = jsonschema.Draft202012Validator(schema) if jsonschema is not None else None
+        for path in api_files:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            with self.subTest(file=path.name):
+                for key in API_META_PROPS:
+                    self.assertIn(key, doc)
+                self.assertEqual(_validate_stdlib(doc, schema, schema), [])
+                if validator is not None:
+                    self.assertEqual(list(validator.iter_errors(doc)), [])
 
 
 if __name__ == "__main__":

@@ -35,6 +35,32 @@
     "notes": {
       "type": "string",
       "description": "Optional notes for maintainers or consumers."
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Published API schema version (included in built /v1/countries/<CC>.json files)."
+    },
+    "built_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 timestamp when the static API was built (included in built /v1/countries/<CC>.json files)."
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Dataset license identifier (included in built /v1/countries/<CC>.json files)."
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://\\S+$",
+      "description": "Source repository URL (included in built /v1/countries/<CC>.json files)."
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Safety disclaimer (included in built /v1/countries/<CC>.json files)."
     }
   },
   "$defs": {

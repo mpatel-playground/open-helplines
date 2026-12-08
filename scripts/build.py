@@ -64,6 +64,7 @@ def main():
     (DIST / "v1" / "all.json").write_text(
         json.dumps({**meta, "countries": countries}, ensure_ascii=False), encoding="utf-8")
     shutil.copy(ROOT / "site" / "index.html", DIST / "index.html")
+    shutil.copytree(ROOT / "schema", DIST / "schema")
     (DIST / ".nojekyll").write_text("")
 
     total = sum(c["helplines"] for c in index)
