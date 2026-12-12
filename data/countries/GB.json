@@ -1,7 +1,30 @@
 {
   "country": "GB",
   "name": "United Kingdom",
-  "emergency": [],
+  "emergency": [
+    {
+      "number": "999",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers",
+          "type": "government",
+          "accessed": "2026-12-12",
+          "quote": "999 and 112 is the national emergency response service in the UK."
+        }
+      ]
+    },
+    {
+      "number": "112",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers",
+          "type": "government",
+          "accessed": "2026-12-12",
+          "quote": "112 is the pan-European equivalent to 999 and can be used in the UK."
+        }
+      ]
+    }
+  ],
   "helplines": [
     {
       "id": "gb-samaritans",
@@ -18,12 +41,18 @@
         {
           "url": "https://www.samaritans.org/",
           "type": "operator",
-          "accessed": "2026-11-24",
-          "quote": "24 hours a day, 365 days a year. Call 116 123 for free"
+          "accessed": "2026-12-12",
+          "quote": "We're here 24 hours a day, 365 days a year. ... Call 116 123 for free"
+        },
+        {
+          "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+          "type": "government",
+          "accessed": "2026-12-12",
+          "quote": "call 116 123 to talk to Samaritans"
         }
       ],
-      "status": "provisional",
-      "last_verified": "2026-11-24"
+      "status": "verified",
+      "last_verified": "2026-12-12"
     },
     {
       "id": "gb-shout",
@@ -31,21 +60,34 @@
       "categories": ["crisis", "mental-health"],
       "audiences": ["everyone"],
       "contacts": [
-        { "type": "sms", "value": "85258", "display": "Text 85258" }
+        { "type": "sms", "value": "85258", "display": "Text SHOUT to 85258", "keyword": "SHOUT" }
       ],
       "availability": "24/7",
-      "cost": "unknown",
-      "website": "https://giveusashout.org/",
+      "cost": "free",
+      "notes": "Check the local service directory first: the number or keyword may differ by area. If your area is not listed, text SHOUT to 85258. Texts are free on major UK networks; some other networks may charge or may not support short codes.",
+      "website": "https://giveusashout.org/find-crisis-text-support-in-your-area/",
       "sources": [
         {
-          "url": "https://giveusashout.org/",
+          "url": "https://giveusashout.org/find-crisis-text-support-in-your-area/",
           "type": "operator",
-          "accessed": "2026-11-24",
-          "quote": "24/7 mental health text service | Shout 85258"
+          "accessed": "2026-12-12",
+          "quote": "If things feel overwhelming but your area isn't listed, text 'Shout' to 85258 for support from a trained Shout Volunteer."
+        },
+        {
+          "url": "https://giveusashout.org/about-us/faq/",
+          "type": "operator",
+          "accessed": "2026-12-12",
+          "quote": "An individual will text ‘SHOUT’ or another partner keyword to ‘85258’ when in need of support. ... You can text Shout free and anonymously from all major UK networks."
+        },
+        {
+          "url": "https://londonwaitingroom.nhs.uk/shout-85258",
+          "type": "government",
+          "accessed": "2026-12-12",
+          "quote": "If you’re unsure and you need help, text SHOUT to 85258."
         }
       ],
-      "status": "provisional",
-      "last_verified": "2026-11-24"
+      "status": "verified",
+      "last_verified": "2026-12-12"
     }
   ]
 }
