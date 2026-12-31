@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open Helplines country file",
+  "description": "Structure of one country file. Run scripts/validate.py for cross-field, cross-file and time-dependent rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["country", "name", "helplines"],
+  "properties": {
+    "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+    "name": {"$ref": "#/$defs/nonblank"},
+    "notes": {"type": "string"},
+    "emergency": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number", "sources"],
+        "properties": {
+          "number": {"$ref": "#/$defs/number"},
+          "sources": {"$ref": "#/$defs/sources"}
+        }
+      }
+    },
+    "helplines": {"type": "array", "items": {"$ref": "#/$defs/helpline"}}
+  },
+  "$defs": {
+    "nonblank": {"type": "string", "pattern": "\\S"},
+    "number": {"type": "string", "pattern": "^\\+?[0-9]{3,15}$"},
+    "https": {"type": "string", "format": "uri", "pattern": "^https://[^/?#\\s]+"},
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "type", "accessed", "quote"],
+        "properties": {
+          "url": {"$ref": "#/$defs/https"},
+          "type": {"enum": ["operator", "government", "third-party"]},
+          "accessed": {"$ref": "#/$defs/date"},
+          "quote": {"$ref": "#/$defs/nonblank"}
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": {"enum": ["phone", "sms", "whatsapp", "chat", "email"]},
+        "value": {"type": "string"},
+        "display": {"type": "string"},
+        "keyword": {"type": "string"},
+        "notes": {"type": "string"}
+      },
+      "if": {"properties": {"type": {"const": "chat"}}},
+      "then": {"properties": {"value": {"$ref": "#/$defs/https"}}},
+      "else": {
+        "if": {"properties": {"type": {"const": "email"}}},
+        "then": {"properties": {"value": {"pattern": "@"}}},
+        "else": {"properties": {"value": {"$ref": "#/$defs/number"}}}
+      }
+    },
+    "helpline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "categories", "audiences", "contacts",
+        "availability", "cost", "sources", "status", "last_verified"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$"},
+        "name": {"$ref": "#/$defs/nonblank"},
+        "operator": {"type": "string"},
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "suicide", "mental-health", "crisis", "domestic-violence",
+              "sexual-assault", "child-abuse", "youth", "substance-use", "poison",
+              "eating-disorders", "human-trafficking", "elder-abuse", "gambling",
+              "lgbtq", "veterans"
+            ]
+          }
+        },
+        "audiences": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "everyone", "children", "youth", "lgbtq", "veterans", "women", "men",
+              "seniors", "indigenous", "deaf-hard-of-hearing", "parents", "students"
+            ]
+          }
+        },
+        "contacts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/contact"}},
+        "availability": {"enum": ["24/7", "limited", "unknown"]},
+        "hours_note": {"type": "string"},
+        "cost": {"enum": ["free", "standard-rates", "unknown"]},
+        "languages": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"}
+        },
+        "regions": {"type": "array", "items": {"type": "string"}},
+        "website": {"$ref": "#/$defs/https"},
+        "sources": {"$ref": "#/$defs/sources"},
+        "status": {"enum": ["provisional", "verified"]},
+        "last_verified": {"$ref": "#/$defs/date"},
+        "notes": {"type": "string"}
+      },
+      "if": {"properties": {"status": {"const": "verified"}}},
+      "then": {"properties": {"sources": {"minItems": 2}}}
+    }
+  }
+}

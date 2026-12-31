@@ -27,6 +27,8 @@ const suicideLines = helplines.filter(h => h.categories.includes("suicide"));
 
 Or just copy `data/countries/*.json`. The data is **CC0**: use it anywhere, no attribution required (though a link back helps people find and fix errors).
 
+The [country JSON Schema](schema/country.schema.json) (Draft 2020-12) describes the structure of each country file. Run `scripts/validate.py` before submitting changes. It also checks rules such as matching numbers to quotes, distinct source domains, unique IDs and dates in the future.
+
 ### What an entry looks like
 
 ```json
@@ -83,6 +85,8 @@ python3 -m unittest discover tests   # test the validator
 python3 scripts/check_sources.py     # re-fetch sources (slow, needs network)
 python3 scripts/build.py             # build dist/ (API + site)
 ```
+
+The test suite also checks all country files against the schema when the optional Python package `jsonschema` (4.18+) is available. The merge checks still work with the standard library alone.
 
 ## License
 
